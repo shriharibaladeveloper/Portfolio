@@ -1,0 +1,182 @@
+/* ======================
+   HERO SECTION
+===================== */
+
+.hero {
+  width: 100%;
+  min-height: calc(100vh - 64px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ambient glow blobs */
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  right: -120px;
+  top: -80px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.18), transparent 65%);
+  filter: blur(20px);
+  pointer-events: none;
+}
+
+.hero-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: var(--maxw);
+  width: 100%;
+  gap: 60px;
+  flex-direction: row-reverse;
+  position: relative;
+  z-index: 1;
+}
+
+/* ======================
+   TEXT
+===================== */
+.hero-text {
+  flex: 1.2;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  justify-content: center;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.hero-text h1 {
+  font-size: clamp(34px, 5vw, 56px);
+  font-weight: 800;
+  color: var(--text-h);
+  line-height: 1.12;
+  letter-spacing: -1px;
+}
+
+.hero-text h1 span {
+  background: var(--accent-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* role pill */
+.hero-text h2 {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--border-accent);
+  padding: 7px 16px;
+  border-radius: 99px;
+}
+
+.hero-text p {
+  font-size: 16px;
+  line-height: 1.85;
+  color: var(--text);
+  max-width: 560px;
+}
+
+.hero-text p strong {
+  color: var(--text-h);
+  font-weight: 600;
+}
+
+/* ======================
+   IMAGE
+===================== */
+.hero-image {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.hero-image img {
+  width: 320px;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 50%;
+  padding: 6px;
+  background: var(--accent-grad);
+  box-shadow: var(--shadow), 0 0 0 1px var(--border);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.hero-image img:hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 28px 70px rgba(56, 189, 248, 0.3);
+}
+
+/* ======================
+   BUTTONS
+===================== */
+.hero-buttons {
+  display: flex;
+  gap: 16px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 13px 28px;
+  border-radius: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.btn.primary {
+  background: var(--accent-grad);
+  color: var(--btn-text);
+  box-shadow: 0 12px 30px rgba(56, 189, 248, 0.28);
+}
+
+.btn.primary:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(56, 189, 248, 0.42);
+}
+
+.btn.secondary {
+  border: 1px solid var(--border-strong);
+  color: var(--text-h);
+  background: var(--surface);
+}
+
+.btn.secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-4px);
+}
+
+/* ======================
+   RESPONSIVE
+===================== */
+@media (max-width: 860px) {
+  .hero-container {
+    flex-direction: column;
+    text-align: center;
+    gap: 36px;
+  }
+  .hero-text {
+    align-items: center;
+    text-align: center;
+  }
+  .hero-image img {
+    width: 230px;
+    height: 230px;
+  }
+  .hero-buttons {
+    justify-content: center;
+  }
+}

@@ -1,0 +1,213 @@
+.about {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  background: var(--bg-alt);
+}
+
+/* Title */
+.about-title {
+  position: relative;
+}
+
+.about-title h1 {
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  background: var(--accent-grad);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.about-title::after {
+  content: "";
+  width: 60px;
+  height: 4px;
+  background: var(--accent-grad);
+  box-shadow: 0 0 16px var(--glow);
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 10px;
+}
+
+/* Layout */
+.about-sections {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 50px;
+  width: 100%;
+  max-width: 1000px;
+}
+
+.about-left {
+  flex: 0.9;
+  display: flex;
+  justify-content: center;
+}
+
+.about-right {
+  flex: 1.1;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* Image */
+.img-about {
+  width: 100%;
+  max-width: 300px;
+  border-radius: 24px;
+  padding: 5px;
+  background: var(--accent-grad);
+  box-shadow: var(--shadow);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.img-about:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 24px 50px rgba(56, 189, 248, 0.25);
+}
+
+/* Paragraph */
+.about-para {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  font-size: 15.5px;
+  color: var(--text);
+  line-height: 1.8;
+  text-align: left;
+}
+
+/* Skills */
+.about-skills {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.about-skill {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.about-skill p {
+  min-width: 120px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-h);
+  text-align: left;
+}
+
+/* the hr acts as the filled skill bar; sits inside a track */
+.about-skill hr {
+  border: none;
+  height: 8px;
+  border-radius: 100px;
+  background: var(--accent-grad);
+  box-shadow: 0 0 14px var(--glow);
+  position: relative;
+}
+
+/* track behind the bar */
+.about-skill {
+  position: relative;
+}
+.about-skill hr {
+  flex: 1;
+  background:
+    linear-gradient(var(--accent-grad)) padding-box;
+}
+
+/* Achievements */
+.about-achivements {
+  display: flex;
+  width: 100%;
+  max-width: 560px;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  margin-top: 10px;
+}
+
+.about-achivements > hr {
+  border: none;
+  width: 1px;
+  height: 56px;
+  background: var(--border-strong);
+}
+
+.about-achivement {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  padding: 18px 28px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.about-achivement:hover {
+  transform: translateY(-6px);
+  border-color: var(--border-accent);
+  box-shadow: var(--shadow);
+}
+
+.about-achivement h1 {
+  font-size: 32px;
+  font-weight: 800;
+  background: var(--accent-grad);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.about-achivement p {
+  font-size: 12px;
+  letter-spacing: 1px;
+  font-weight: 600;
+  color: var(--text-dim);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .about-sections {
+    flex-direction: column;
+    gap: 30px;
+    text-align: center;
+  }
+  .img-about {
+    max-width: 220px;
+  }
+  .about-para {
+    font-size: 14px;
+    text-align: center;
+  }
+  .about-skill {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .about-skill p {
+    min-width: auto;
+  }
+  .about-skill hr {
+    width: 100%;
+  }
+  .about-achivements {
+    flex-direction: column;
+    gap: 18px;
+  }
+  .about-achivements > hr {
+    width: 56px;
+    height: 1px;
+  }
+}

@@ -1,0 +1,149 @@
+/* ======================
+   NAVBAR
+====================== */
+
+.navbar {
+  width: 100%;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--nav-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  transition: background-color 0.3s ease;
+}
+
+/* right-side group: menu + theme toggle */
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+/* theme toggle */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--text-h);
+  font-size: 17px;
+  cursor: pointer;
+  transition: color 0.25s ease, border-color 0.25s ease, transform 0.25s ease, background 0.25s ease;
+}
+
+.theme-toggle:hover {
+  color: var(--accent);
+  border-color: var(--border-accent);
+  transform: rotate(-15deg);
+}
+
+.nav-container {
+  max-width: var(--maxw);
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 24px;
+}
+
+/* Brand */
+.nav-brand {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: var(--text-h);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav-brand span {
+  color: var(--accent);
+}
+
+/* Menu */
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-menu li {
+  position: relative;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-dim);
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+
+.nav-menu li:hover {
+  color: var(--text-h);
+}
+
+/* Underline animation */
+.nav-menu li::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -7px;
+  width: 0%;
+  height: 2px;
+  border-radius: 10px;
+  background: var(--accent-grad);
+  transition: width 0.3s ease;
+}
+
+.nav-menu li:hover::after {
+  width: 100%;
+}
+
+/* Active link */
+.nav-menu li.active {
+  color: var(--accent);
+}
+
+.nav-menu li.active::after {
+  width: 100%;
+}
+
+.anchor-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ======================
+   RESPONSIVE
+====================== */
+@media (max-width: 860px) {
+  .nav-menu {
+    gap: 18px;
+    font-size: 14px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .nav-container {
+    padding: 14px 16px;
+  }
+}
+
+@media (max-width: 560px) {
+  .nav-brand {
+    font-size: 19px;
+  }
+  .nav-menu {
+    gap: 12px;
+  }
+  .nav-menu li {
+    font-size: 13px;
+  }
+}

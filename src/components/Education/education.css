@@ -1,0 +1,91 @@
+/* ======================
+   EDUCATION  (scoped to .education)
+====================== */
+
+.education {
+  background: var(--bg);
+}
+
+.education-title {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.education-title h1 {
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  background: var(--accent-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.education-title p {
+  color: var(--text-dim);
+  margin-top: 10px;
+}
+
+.education .timeline {
+  max-width: 860px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.education .timeline-item {
+  width: 100%;
+  text-align: left;
+}
+
+.education .timeline-dot {
+  display: none;
+}
+
+.education .timeline-content {
+  background: var(--surface);
+  backdrop-filter: blur(8px);
+  padding: 28px 30px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.education .timeline-content:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-glow);
+  border-left-color: var(--accent);
+}
+
+.education .timeline-content h2 {
+  font-size: 21px;
+  color: var(--text-h);
+  font-weight: 700;
+}
+
+.education .timeline-content h3 {
+  font-size: 15px;
+  margin-top: 6px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.education .timeline-content span {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 12.5px;
+  color: var(--text-dim);
+  background: var(--surface-2);
+  padding: 4px 12px;
+  border-radius: 99px;
+}
+
+.education .timeline-content p {
+  margin-top: 14px;
+  font-size: 14.5px;
+  color: var(--text);
+  line-height: 1.7;
+}

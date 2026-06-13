@@ -1,0 +1,124 @@
+/* =======================
+   PROJECTS  (scoped to .projects to avoid clashing with Education timeline)
+======================= */
+
+.projects {
+  background: var(--bg);
+}
+
+.projects-title {
+  text-align: center;
+  margin-bottom: 64px;
+}
+
+.projects-title h1 {
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  background: var(--accent-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Vertical timeline */
+.projects .timeline {
+  max-width: 920px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  position: relative;
+  padding-left: 34px;
+}
+
+/* the line */
+.projects .timeline::before {
+  content: "";
+  position: absolute;
+  left: 9px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: linear-gradient(var(--accent-deep), var(--accent-2), transparent);
+}
+
+.projects .timeline-item {
+  width: 100%;
+  position: relative;
+}
+
+/* dot on the line */
+.projects .timeline-item .timeline-dot {
+  position: absolute;
+  left: -34px;
+  top: 26px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 3px solid var(--accent);
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.15), 0 0 16px var(--glow);
+}
+
+/* Card */
+.projects .timeline-content {
+  background: var(--surface);
+  backdrop-filter: blur(8px);
+  padding: 28px 30px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+  text-align: left;
+}
+
+.projects .timeline-content:hover {
+  transform: translateY(-6px);
+  border-color: var(--border-accent);
+  box-shadow: var(--shadow-glow);
+}
+
+.projects .timeline-content h2 {
+  font-size: clamp(19px, 2.4vw, 23px);
+  margin-bottom: 16px;
+  font-weight: 700;
+  color: var(--text-h);
+}
+
+.projects .timeline-content ul {
+  padding-left: 20px;
+  margin: 0 0 18px;
+}
+
+.projects .timeline-content li {
+  font-size: 14.5px;
+  color: var(--text);
+  margin-bottom: 9px;
+  line-height: 1.65;
+}
+
+.projects .timeline-content li::marker {
+  color: var(--accent);
+}
+
+/* Tech stack tag */
+.projects .tech-stack {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--border-accent);
+  padding: 8px 16px;
+  border-radius: 99px;
+  display: inline-block;
+}
+
+@media (max-width: 768px) {
+  .projects .timeline {
+    padding-left: 26px;
+  }
+  .projects .timeline-content {
+    padding: 22px;
+  }
+}
